@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0a0a0c" />
-    <title>Ahmed-ghozy - AI & Python Quiz</title>
+    <title>Ahmed-ghozy - AI Final Quiz (CST303)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -122,6 +122,152 @@
         box-shadow: 0 0 18px #00ff88;
         transform: translateY(-4px) scale(1.08);
       }
+      .q-en {
+        direction: ltr;
+        text-align: left;
+        display: block;
+      }
+      .q-ar {
+        direction: rtl;
+        display: block;
+        margin-top: 8px;
+        font-size: 0.9em;
+        font-weight: 600;
+        color: #a5f3fc;
+      }
+      .opt-en {
+        direction: ltr;
+        text-align: left;
+        display: block;
+      }
+      .opt-ar {
+        direction: rtl;
+        display: block;
+        margin-top: 4px;
+        font-size: 0.82em;
+        font-weight: 600;
+        color: #94a3b8;
+      }
+      .fb-head {
+        font-weight: 800;
+        font-size: 0.95em;
+        margin-bottom: 6px;
+      }
+      .fb-ans {
+        font-weight: 800;
+        color: #ffffff;
+        direction: rtl;
+        text-align: right;
+        margin-bottom: 2px;
+      }
+      .fb-ans-en {
+        direction: ltr;
+        text-align: left;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-bottom: 2px;
+      }
+      .fb-ans-ar {
+        direction: rtl;
+        text-align: right;
+        color: #94a3b8;
+        font-size: 0.9em;
+        margin-bottom: 6px;
+      }
+      .fb-model {
+        font-size: 0.95em;
+        color: #d1fae5;
+        margin-bottom: 6px;
+        white-space: pre-line;
+      }
+      .fb-explain {
+        font-weight: 600;
+        direction: rtl;
+      }
+      .rv-num {
+        font-weight: 800;
+        font-size: 12px;
+        color: #67e8f9;
+        margin-bottom: 2px;
+        direction: rtl;
+        text-align: right;
+      }
+      .rv-q-en {
+        direction: ltr;
+        text-align: left;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 2px;
+      }
+      .rv-q-ar {
+        direction: rtl;
+        text-align: right;
+        color: #a5f3fc;
+        font-size: 0.95em;
+        margin-bottom: 6px;
+      }
+      .rv-label {
+        direction: rtl;
+        text-align: right;
+        font-weight: 800;
+        font-size: 0.85em;
+        color: #e2e8f0;
+        margin-top: 6px;
+      }
+      .rv-ans-en {
+        direction: ltr;
+        text-align: left;
+        font-weight: 600;
+        color: #fda4af;
+      }
+      .rv-ans-en.ok {
+        color: #6ee7b7;
+      }
+      .rv-ans-ar {
+        direction: rtl;
+        text-align: right;
+        font-size: 0.85em;
+        color: #94a3b8;
+      }
+      .rv-mine {
+        direction: auto;
+        text-align: start;
+        color: #e2e8f0;
+      }
+      .rv-model {
+        direction: ltr;
+        text-align: left;
+        color: #d1fae5;
+        white-space: pre-line;
+      }
+      .rv-explain {
+        direction: rtl;
+        text-align: right;
+        color: #67e8f9;
+        font-size: 12px;
+        line-height: 1.8;
+        background: rgba(15, 23, 42, 0.7);
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 8px;
+      }
+      .sa-input {
+        width: 100%;
+        min-height: 110px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        color: #f1f5f9;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 1.7;
+        text-align: start;
+      }
+      .sa-input:focus {
+        outline: none;
+        border-color: #22d3ee;
+      }
     </style>
   </head>
   <body class="min-h-screen text-slate-100 flex flex-col justify-between">
@@ -143,7 +289,7 @@
           <h1
             class="text-base md:text-xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400"
           >
-            XGhoZz.eg - مراجعة الذكاء الاصطناعي (S1 إلى S5)
+            XGhoZz.eg - مراجعة الذكاء الاصطناعي (CST303)
           </h1>
         </div>
         <div class="flex items-center gap-2">
@@ -158,7 +304,7 @@
             id="progress-badge"
             class="hidden bg-cyan-500/20 border border-cyan-500/50 text-cyan-300 text-xs md:text-sm font-bold px-3 py-1.5 rounded-full"
           >
-            السؤال <span id="current-q-num">1</span> من 30
+            السؤال <span id="current-q-num">1</span> من <span id="total-q-num">44</span>
           </div>
         </div>
       </div>
@@ -173,12 +319,12 @@
         id="login-screen"
         class="ios-glass rounded-2xl p-6 md:p-10 shadow-2xl text-center"
       >
-        <div class="text-6xl mb-4">🐍</div>
+        <div class="text-6xl mb-4">🤖</div>
         <h2
           dir="ltr"
           class="text-2xl md:text-3xl font-extrabold text-white mb-2"
         >
-          Welcome to the Python AI Quiz
+          Welcome to the AI Final Quiz (CST303)
         </h2>
         <p class="text-slate-300 text-base mb-6">
           سجّل بياناتك عشان تبدأ المراجعة التفاعلية
@@ -231,10 +377,10 @@
         <div class="text-6xl mb-4">🚀</div>
         <p id="student-greeting" class="text-cyan-300 font-bold mb-2"></p>
         <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-4">
-          جاهز تختبر نفسك في البايثون؟
+          جاهز تختبر نفسك في الـ AI؟
         </h2>
         <p class="text-slate-300 text-base md:text-lg mb-6 leading-relaxed">
-          الامتحان ده بيغطي كل الـ Functions والـ Methods اللي خدناها من Section 1 لـ Section 5. معاك 45 دقيقة من أول ما تبدأ. مع كل إجابة صح أو غلط، هيظهرلك شرح مبسط. شد حيلك!
+          الامتحان ده بيغطي منهج الـ AI (CST303): ٢٠ اختيار من متعدد، و٢٠ صح/خطأ، و٤ مقالي. معاك ٤٥ دقيقة من أول ما تبدأ. أول ما تجاوب أي سؤال هيظهرلك على طول صح/غلط، الإجابة الصح، وشرح بالمصري. شد حيلك!
         </p>
         <p id="start-error" class="hidden text-sm font-bold mb-4"></p>
         <button
@@ -279,7 +425,8 @@
           id="explanation-box"
           class="hidden mb-6 p-4 rounded-xl border text-sm md:text-base transition-all"
         >
-          <p id="explanation-text" class="font-semibold"></p>
+          <p id="feedback-head" class="fb-head"></p>
+          <div id="explanation-text" class="font-semibold"></div>
         </div>
 
         <!-- Next Button -->
@@ -309,9 +456,10 @@
           class="bg-slate-900/80 border border-slate-700 rounded-2xl p-6 mb-6 max-w-md mx-auto"
         >
           <div
+            dir="ltr"
             class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400 mb-2"
           >
-            <span id="final-score">0</span> / 30
+            <span id="final-score">0</span> / <span id="total-marks">40</span>
           </div>
           <p
             id="performance-comment"
@@ -378,7 +526,7 @@
           <i class="fa-brands fa-whatsapp"></i>
         </a>
       </div>
-      XGhoZz.eg &copy; 2026 - كويز تفاعلي لمادة الذكاء الاصطناعي (Python) 🎓
+      XGhoZz.eg &copy; 2026 - كويز تفاعلي لمادة الذكاء الاصطناعي (CST303) 🎓
     </footer>
 
     <!-- JavaScript Logic -->
@@ -391,37 +539,53 @@
 
   // بنك الأسئلة الجديد (S1 إلى S5)
   const questions = [
-    { id: 1, section: "Section 1: Introduction", question: "ما هي اللغة التي تُعتبر 'High-level, Interpreted' وتُستخدم بكثرة في الذكاء الاصطناعي؟", options: ["A) C++", "B) Java", "C) Python", "D) HTML"], answer: 2, explanation: "إجابة صحيحة! Python هي لغة عالية المستوى (High-level) وتُفسر سطر بسطر (Interpreted)، مما يجعلها الأسهل والأشهر في مجالات الـ AI والأمن السيبراني." },
-    { id: 2, section: "Section 1: Introduction", question: "كيف نكتب تعليق (Comment) في لغة بايثون؟", options: ["A) // هذا تعليق", "B) <\!-- هذا تعليق -->", "C) /* هذا تعليق */", "D) # هذا تعليق"], answer: 3, explanation: "صح! في بايثون نستخدم علامة المربع (#) لكتابة تعليق من سطر واحد، والبايثون تتجاهله تماماً وقت التشغيل." },
-    { id: 3, section: "Section 1: Variables", question: "أي من أسماء المتغيرات التالية غير صحيح (Invalid) في بايثون؟", options: ["A) user_name", "B) 1st_name", "C) _age", "D) score1"], answer: 1, explanation: "إجابة صحيحة! القاعدة الذهبية: اسم المتغير لا يمكن أن يبدأ برقم. لذلك 1st_name غير مسموح به." },
-    { id: 4, section: "Section 1: Data Types", question: "ما هو نوع البيانات (Data Type) للقيمة التالية: `score = 95.5`؟", options: ["A) int", "B) str", "C) float", "D) bool"], answer: 2, explanation: "بالظبط! أي رقم يحتوي على علامة عشرية (Decimal) يُعتبر Float في بايثون." },
-    { id: 5, section: "Section 1: Data Types", question: "كيف نعرف نوع البيانات المخزنة داخل متغير اسمه `x`؟", options: ["A) print(x)", "B) type(x)", "C) len(x)", "D) input(x)"], answer: 1, explanation: "ممتاز! دالة type() هي المسؤولة عن إرجاع نوع البيانات، مثلاً type(10) سترجع <class 'int'>." },
-    { id: 6, section: "Section 1: Data Types", question: "ما هو الفرق الرئيسي بين الـ List والـ Tuple؟", options: ["A) الـ List تستخدم {} والـ Tuple تستخدم []", "B) الـ List قابلة للتغيير (Mutable) والـ Tuple غير قابلة للتغيير (Immutable)", "C) الـ Tuple أسرع في الطباعة", "D) لا يوجد فرق"], answer: 1, explanation: "إجابة دقيقة! الـ List تتعدل عليها (Append/Remove) وتستخدم [ ]، لكن الـ Tuple ثابتة لا يمكن تعديلها بعد إنشائها وتستخدم ( )." },
-    { id: 7, section: "Section 1: Data Types", question: "أي هيكل بيانات يُستخدم لتخزين البيانات على شكل 'مفتاح وقيمة' (Key-Value Pairs)؟", options: ["A) List", "B) Tuple", "C) Dictionary", "D) String"], answer: 2, explanation: "أحسنت! الـ Dictionary يستخدم الأقواس المعقوفة { } ويخزن البيانات كـ Key و Value، وهو ممتاز لتخزين بيانات حزم الشبكة (Packets)." },
-    { id: 8, section: "Section 2: Control Flow", question: "ماذا ترجع دالة `input()` في بايثون بشكل افتراضي؟", options: ["A) int", "B) float", "C) string", "D) bool"], answer: 2, explanation: "صح جداً! دالة input() ترجع النص (String) دائماً. لو عايز رقم، لازم تحوله بـ int() أو float()." },
-    { id: 9, section: "Section 2: Control Flow", question: "لتخزين عمر المستخدم كرقم صحيح، كيف نكتب الكود؟", options: ["A) age = input('Age: ')", "B) age = int(input('Age: '))", "C) age = str(input('Age: '))", "D) age = float(input('Age: '))"], answer: 1, explanation: "إجابة صحيحة! لازم نستخدم Type Casting ونحط دالة int() حوالين الـ input عشان نحول النص لرقم صحيح ونقدر نعمل عليه عمليات حسابية." },
-    { id: 10, section: "Section 2: Control Flow", question: "ما هو المعامل (Operator) الذي يُستخدم للتأكد من أن قيمتين متساويتين؟", options: ["A) =", "B) ==", "C) !=", "D) >="], answer: 1, explanation: "صح! علامة (=) واحدة تُستخدم للتعيين (Assignment)، لكن (==) تُستخدم للمقارنة (Comparison) وتسأل: هل القيمتين متساويتين؟" },
-    { id: 11, section: "Section 2: Control Flow", question: "في الجدار الناري (Firewall)، لو عايز نسمح بالدخول لبورت 80 أو بورت 443، نستخدم:", options: ["A) if port == 80 and port == 443:", "B) if port == 80 or port == 443:", "C) if port != 80:", "D) if port == 80 or 443:"], answer: 1, explanation: "إجابة عبقرية! نستخدم (or) لأننا نريد السماح إذا تحقق أي من الشرطين (البورت 80 أو البورت 443)." },
-    { id: 12, section: "Section 3: Lists", question: "في القائمة `ports = [80, 443, 21, 22]`، ما هي قيمة `ports[2]`؟", options: ["A) 80", "B) 443", "C) 21", "D) 22"], answer: 2, explanation: "ممتاز! الترقيم في بايثون يبدأ من الصفر (0). فـ ports[0]=80, ports[1]=443, ports[2]=21." },
-    { id: 13, section: "Section 3: Lists", question: "لإضافة عنصر جديد في نهاية القائمة، نستخدم أي Method؟", options: ["A) .insert()", "B) .remove()", "C) .append()", "D) .pop()"], answer: 2, explanation: "صح! دالة .append() بتضيف العنصر في آخر القائمة. أما .insert() بتضيف في مكان محدد (Index)." },
-    { id: 14, section: "Section 3: Lists", question: "لحذف عنصر من القائمة عن طريق قيمته (مثلاً حذف 21)، نستخدم:", options: ["A) ports.pop(21)", "B) ports.remove(21)", "C) ports.delete(21)", "D) del ports[21]"], answer: 1, explanation: "إجابة صحيحة! .remove() بتحذف بالقيمة. لكن .pop() بتحذف بالـ Index (الترتيب)." },
-    { id: 15, section: "Section 3: Lists", question: "كيف نتحقق إذا كان العنصر '443' موجوداً داخل قائمة الـ ports؟", options: ["A) ports.find(443)", "B) 443 in ports", "C) 443 == ports", "D) ports.search(443)"], answer: 1, explanation: "أحسنت! كلمة (in) هي المفتاح السحري للبحث في القوائم والنصوص، وترجع True أو False." },
-    { id: 16, section: "Section 3: Loops", question: "ما هي الدالة التي ترجع عدد العناصر داخل القائمة؟", options: ["A) size()", "B) count()", "C) len()", "D) length()"], answer: 2, explanation: "بالظبط! دالة len() هي اختصار لكلمة length وتُستخدم لمعرفة طول القائمة أو النص." },
-    { id: 17, section: "Section 3: Loops", question: "في حلقة while، ماذا يحدث لو نسينا زيادة العداد (Counter)؟", options: ["A) يتوقف البرنامج", "B) يحدث Infinite Loop (حلقة لا نهائية)", "C) يطبع خطأ", "D) يحذف القائمة"], answer: 1, explanation: "صح لسانك! لو الشرط فضل True ومفيش حاجة بتغير قيمته (زي زيادة العداد)، الحلقة هتلف لانهائي وهتعلق البرنامج." },
-    { id: 18, section: "Section 4: Strings", question: "لحذف المسافات الزائدة من بداية ونهاية النص `log = '  error  '`، نستخدم:", options: ["A) log.clear()", "B) log.strip()", "C) log.trim()", "D) log.remove()"], answer: 1, explanation: "ممتاز! دالة .strip() هي المسؤولة عن تنظيف النص من المسافات (Whitespaces) من البداية والنهاية." },
-    { id: 19, section: "Section 4: Strings", question: "لتحويل جميع حروف النص إلى حروف صغيرة (lowercase)، نستخدم:", options: ["A) .upper()", "B) .small()", "C) .lower()", "D) .case()"], answer: 2, explanation: "إجابة صحيحة! .lower() بتحول كل الحروف لصغيرة. ودي مهمة جداً في الأمن عشان نقدر نطابق النصوص من غير ما نتأثر بحالة الحروف." },
-    { id: 20, section: "Section 4: Strings", question: "لاستبدال كلمة 'failed' بكلمة 'blocked' داخل نص، نستخدم:", options: ["A) .change('failed', 'blocked')", "B) .replace('failed', 'blocked')", "C) .swap('failed', 'blocked')", "D) .update('failed', 'blocked')"], answer: 1, explanation: "بالظبط! دالة .replace(old, new) بتدور على الكلمة القديمة وتستبدلها بالجديدة." },
-    { id: 21, section: "Section 4: Strings", question: "لتحويل النص 'user admin 10.0.0.5' إلى قائمة من الكلمات، نستخدم:", options: ["A) .split()", "B) .divide()", "C) .list()", "D) .break()"], answer: 0, explanation: "أحسنت! دالة .split() بتقطع النص بناءً على المسافات وترجعه كـ List، ودي طريقة ممتازة لاستخراج الـ IP من اللوج." },
-    { id: 22, section: "Section 4: Strings", question: "للتحقق إذا كان اسم الملف ينتهي بـ '.exe'، نستخدم:", options: ["A) file.startswith('.exe')", "B) file.endswith('.exe')", "C) file.contains('.exe')", "D) '.exe' in file"], answer: 1, explanation: "إجابة دقيقة! .endswith() بترجع True لو النص بينتهي بالكلمة دي، و .startswith() للبداية." },
-    { id: 23, section: "Section 4: Strings", question: "للبحث عن وجود كلمة 'access denied' داخل نص كبير، نستخدم:", options: ["A) log.find('access denied')", "B) 'access denied' in log", "C) log.search('access denied')", "D) log == 'access denied'"], answer: 1, explanation: "صح! استخدام (in) مع النصوص بيدور على الـ Substring جوه النص الكبير، ويرجع True أو False." },
-    { id: 24, section: "Section 5: Risk Analysis", question: "إذا كان لدينا 50 طلب خبيث (Malicious) من إجمالي 1000 طلب. كيف نحسب نسبة الخطر (Probability)؟", options: ["A) (50 / 1000) * 100", "B) (1000 / 50) * 100", "C) 50 + 1000", "D) 50 * 1000"], answer: 0, explanation: "ممتاز! قانون الاحتمال هو (الجزء / الكل) * 100. يعني (50 / 1000) * 100 = 5% نسبة الخطر." },
-    { id: 25, section: "Section 5: Risk Analysis", question: "إذا كانت درجة الخطر `risk_score = 85`، والكود بيقول: `if risk_score >= 80: print('Extreme')`. ماذا سيُطبع؟", options: ["A) Moderate Risk", "B) Extreme Risk", "C) Low Risk", "D) لا يطبع شيئاً"], answer: 1, explanation: "إجابة صحيحة! لأن 85 أكبر من أو تساوي 80، فالكود هيدخل جوه الـ if ويطبع Extreme Risk." },
-    { id: 26, section: "Section 5: Risk Analysis", question: "المعامل `not` في بايثون يُستخدم لـ:", options: ["A) جمع الأرقام", "B) عكس القيمة المنطقية (True تصبح False والعكس)", "C) مقارنة نصين", "D) طباعة النتيجة"], answer: 1, explanation: "بالظبط! لو عندك متغير قيمته False، وقولت `not var`، النتيجة هتكون True. بنستخدمها كتير في تقييم المخاطر." },
-    { id: 27, section: "Section 5: Risk Analysis", question: "في كود فحص المخاطر، متى نضيف 30% إضافية لدرجة الخطر؟", options: ["A) لو مضاد الفيروسات شغال", "B) لو مضاد الفيروسات غير نشط (Antivirus is False)", "C) لو عدد الملفات قليلة", "D) لو الشبكة سريعة"], answer: 1, explanation: "أحسنت! غياب الحماية (Antivirus = False) بيعتبر عامل عدم يقين (Uncertainty) بيدفع المخاطرة لفوق، فبنضيفله نسبة." },
-    { id: 28, section: "General Logic", question: "ما هو ناتج الكود التالي: `print(10 / 2 + 3)`؟", options: ["A) 5", "B) 8", "C) 13", "D) 2"], answer: 1, explanation: "صح! القسمة بتتنفذ الأول (10/2 = 5) وبعدين الجمع (5 + 3 = 8)." },
-    { id: 29, section: "General Logic", question: "أي من التالي يُعتبر قيمة Boolean صحيحة في بايثون؟", options: ["A) 'True'", "B) True", "C) 'yes'", "D) 1.0"], answer: 1, explanation: "إجابة صحيحة! True و False (بدون علامات تنصيص) هما القيم المنطقية الوحيدة. لو كتبتهم بين علامات تنصيص هيتحولوا لنص عادي." },
-    { id: 30, section: "General Logic", question: "في القاموس (Dictionary): `packet = {'ip': '192.168.1.1', 'port': 80}`، كيف نطبع الـ IP؟", options: ["A) print(packet[0])", "B) print(packet['ip'])", "C) print(packet.ip)", "D) print(packet(ip))"], answer: 1, explanation: "ممتاز! في القواميس بنوصل للقيمة عن طريق كتابة اسم الـ Key بين أقواس مربعة [ ]، زي packet['ip']." }
+    { id: 1, type: "mcq", section: "MCQ · Artificial Intelligence", question: "Which of the following is the core definition of Artificial Intelligence?", questionAr: "أنهي واحدة هي التعريف الأساسي للذكاء الاصطناعي؟", options: [{"k": "A", "en": "A database that stores records", "ar": "قاعدة بيانات بتخزن سجلات"}, {"k": "B", "en": "A branch of computer science that builds systems performing tasks that normally require human intelligence", "ar": "فرع من علوم الحاسب بيبني أنظمة بتعمل مهام محتاجة ذكاء بشري"}, {"k": "C", "en": "A programming language used for websites", "ar": "لغة برمجة للمواقع"}, {"k": "D", "en": "A type of computer hardware", "ar": "نوع من الهاردوير"}], answer: 1, explanation: "التعريف في المحاضرة: فرع من علوم الحاسب بيبني أنظمة (سوفتوير أو هاردوير) بتعمل حاجات عادة محتاجة ذكاء بشري، الرؤية، سماع الكلام، اتخاذ القرار، الترجمة. A قاعدة بيانات و C لغة برمجة و D هاردوير: كلهم أدوات، مش تعريف." },
+    { id: 2, type: "mcq", section: "MCQ · Sensing", question: "In the AI loop, collecting raw data from the environment is called:", questionAr: "في حلقة الـ AI، جمع البيانات الخام من البيئة اسمه إيه؟", options: [{"k": "A", "en": "Acting", "ar": "تنفيذ فعل"}, {"k": "B", "en": "Reasoning", "ar": "تحليل واستنتاج"}, {"k": "C", "en": "Sensing", "ar": "الإحساس / جمع البيانات"}, {"k": "D", "en": "Scheduling", "ar": "جدولة"}], answer: 2, explanation: "الحلقة Sensing → Reasoning → Acting: الأول جمع بيانات خام (كاميرات، حساسات، network traffic packets)، بعدين تحليل اللوج واستخراج نمط، وبعدين تنفيذ فعل." },
+    { id: 3, type: "mcq", section: "MCQ · Acting Rationally", question: "The course focuses mainly on which angle of AI?", questionAr: "الكورس بيركز أساسًا على أنهي زاوية من الأربع زوايا؟", options: [{"k": "A", "en": "Thinking Humanly", "ar": "يفكر زي الإنسان"}, {"k": "B", "en": "Acting Humanly", "ar": "يتصرف زي الإنسان (Turing Test)"}, {"k": "C", "en": "Thinking Rationally", "ar": "يفكر بمنطق سليم"}, {"k": "D", "en": "Acting Rationally", "ar": "يتصرف بعقلانية"}], answer: 3, explanation: "الكورس واقف على الركنة الرابعة في جدول Russell & Norvig: نظام بياخد بيانات، يحسب أحسن حاجة، وينفّذ فعل، «يتصرف صح»، مش «يفكر زي الإنسان»." },
+    { id: 4, type: "mcq", section: "MCQ · Narrow AI", question: "All AI systems in use today, including large language models, are considered:", questionAr: "كل أنظمة الـ AI المستخدمة النهاردة، حتى الـ LLMs، بتعتبر إيه؟", options: [{"k": "A", "en": "AGI (General AI)", "ar": "ذكاء عام"}, {"k": "B", "en": "Narrow AI", "ar": "ذكاء ضيّق"}, {"k": "C", "en": "Expert systems", "ar": "أنظمة خبيرة"}, {"k": "D", "en": "Reactive systems only", "ar": "أنظمة تفاعلية بس"}], answer: 1, explanation: "كل حاجة شغالة في الدنيا دلوقتي، حتى الـ LLMs، هي Narrow AI: متعملة لمهام محددة. الـ AGI لسه هدف بحثي، مش قدرة موجودة في أنظمة النهاردة." },
+    { id: 5, type: "mcq", section: "MCQ · STRIPS Add list", question: "In STRIPS, what does the Add list of an action represent?", questionAr: "في STRIPS، قائمة الـ Add بتمثّل إيه؟", options: [{"k": "A", "en": "The facts that must be true before the action", "ar": "الوقائع اللي لازم تكون صح قبل الفعل"}, {"k": "B", "en": "The facts that become true after the action", "ar": "الوقائع اللي بتبقى صح بعد الفعل"}, {"k": "C", "en": "The facts that become false after the action", "ar": "الوقائع اللي بتبقى غلط بعد الفعل"}, {"k": "D", "en": "The goals of the plan", "ar": "أهداف الخطة"}], answer: 1, explanation: "الفعل في STRIPS تلات مجموعات: Pre (لازم تكون صح قبل)، Add (بتبقى صح بعده)، Del (بتبقى غلط بعده). والحالة الجديدة = القديمة ناقص Del، اتحاد Add." },
+    { id: 6, type: "mcq", section: "MCQ · Forward chaining", question: "Which type of inference is data-driven, starting from the facts and matching rules forward?", questionAr: "أنهي نوع استنتاج بيبدأ من الوقائع ويطابق القواعد للأمام؟", options: [{"k": "A", "en": "Backward chaining", "ar": "الاستنتاج العكسي"}, {"k": "B", "en": "Forward chaining", "ar": "الاستنتاج الأمامي"}, {"k": "C", "en": "Bayesian inference", "ar": "الاستدلال الاحتمالي"}, {"k": "D", "en": "Heuristic search", "ar": "البحث الإرشادي"}], answer: 1, explanation: "Forward chaining بيبدأ من الوقائع ويطابق القواعد للأمام (data-driven). Backward chaining بيبدأ من الهدف ويرجع يتأكد إن شروط القاعدة كلها مدعومة (goal-driven)." },
+    { id: 7, type: "mcq", section: "MCQ · PEAS", question: "In the PEAS framework, the letter S stands for:", questionAr: "في إطار PEAS، حرف S معناه إيه؟", options: [{"k": "A", "en": "System", "ar": "نظام"}, {"k": "B", "en": "Sensors", "ar": "الحساسات"}, {"k": "C", "en": "State", "ar": "الحالة"}, {"k": "D", "en": "Search", "ar": "البحث"}], answer: 1, explanation: "PEAS = Performance measure, Environment, Actuators, Sensors: إزاي بنقيس النجاح، الوكيل بيشتغل فين، إزاي بيتصرف، وإزاي بياخد معلومة." },
+    { id: 8, type: "mcq", section: "MCQ · Critic", question: "Which component of a learning agent evaluates the agent's performance and provides feedback?", questionAr: "أنهي مكوّن في الوكيل المتعلّم بيقيّم الأداء ويدي فيدباك؟", options: [{"k": "A", "en": "Performance element", "ar": "عنصر الأداء"}, {"k": "B", "en": "Learning element", "ar": "عنصر التعلم"}, {"k": "C", "en": "Critic", "ar": "الناقد"}, {"k": "D", "en": "Problem generator", "ar": "موّلد المسائل"}], answer: 2, explanation: "Critic بيقيّم الأداء ويدي فيدباك. performance element بيختار الأفعال، learning element بيعدّل السلوك، problem generator بيقترح أفعال تجيب خبرة جديدة." },
+    { id: 9, type: "mcq", section: "MCQ · decision policy (π)", question: "In the agent function aₜ = π(oₜ), what does π represent?", questionAr: "في دالة الوكيل aₜ = π(oₜ)، الرمز π بيمثل إيه؟", options: [{"k": "A", "en": "The current observation", "ar": "المشاهدة الحالية"}, {"k": "B", "en": "The chosen action", "ar": "الفعل المختار"}, {"k": "C", "en": "The decision policy", "ar": "سياسة القرار"}, {"k": "D", "en": "The performance measure", "ar": "مقياس الأداء"}], answer: 2, explanation: "oₜ هي المشاهدة الحالية، aₜ هو الفعل المختار، و π هي سياسة القرار: القاعدة اللي بتحوّل المشاهدة لفعل." },
+    { id: 10, type: "mcq", section: "MCQ · Posterior probability", question: "Which term describes the updated probability of a hypothesis after new evidence arrives?", questionAr: "أنهي مصطلح بيوصف الاحتمال المحدَّث بعد دليل جديد؟", options: [{"k": "A", "en": "Prior", "ar": "الاحتمال المبدئي"}, {"k": "B", "en": "Likelihood", "ar": "احتمال الدليل لو الفرضية صح"}, {"k": "C", "en": "Posterior", "ar": "الاحتمال البعدي"}, {"k": "D", "en": "Evidence", "ar": "الدليل"}], answer: 2, explanation: "prior = الاحتمال قبل الدليل، likelihood = احتمال الدليل لو الفرضية صح، posterior = الاحتمال المحدّث بعد الدليل. الـ P(A|B) هو الـ posterior." },
+    { id: 11, type: "mcq", section: "MCQ · Hidden Markov Model", question: "Which model contains hidden states that cannot be directly observed?", questionAr: "أنهي نموذج فيه حالات مخفية مش بتتشاف مباشرة؟", options: [{"k": "A", "en": "Bayesian network", "ar": "شبكة بايز"}, {"k": "B", "en": "Hidden Markov Model", "ar": "نموذج ماركوف المخفي"}, {"k": "C", "en": "Decision tree", "ar": "شجرة قرار"}, {"k": "D", "en": "Linear regression", "ar": "انحدار خطي"}], answer: 1, explanation: "الـ HMM فيه حالات مخفية مش بتتشاف، بنستنتجها من بيانات مرئية. الـ Bayesian network رسم بياني: كل عقدة متغير، والحواف بتوضح الاعتماد بينهم." },
+    { id: 12, type: "mcq", section: "MCQ · Bayes' theorem", question: "A disease has 1% prevalence. The test detects it 90% of the time and gives a false positive 5% of the time. What is the approximate probability of having the disease after a positive test?", questionAr: "مرض انتشاره ١٪، التحليل حساسيته ٩٠٪، وإيجابي كاذب ٥٪. احتمال المرض بعد نتيجة إيجابية كام تقريبًا؟", options: [{"k": "A", "en": "About 90% (0.90)", "ar": "حوالي ٩٠٪"}, {"k": "B", "en": "About 5% (0.05)", "ar": "حوالي ٥٪"}, {"k": "C", "en": "About 15% (0.154)", "ar": "حوالي ١٥٪"}, {"k": "D", "en": "About 1% (0.01)", "ar": "حوالي ١٪"}], answer: 2, explanation: "P(B) = (0.90 × 0.01) + (0.05 × 0.99) = 0.009 + 0.0495 = 0.0585، وبعدين P(A|B) = 0.009 ÷ 0.0585 ≈ 0.154. المرض نادر، فالإيجابيات الكاذبة من الأصحاء أكتر من الحالات الحقيقية." },
+    { id: 13, type: "mcq", section: "MCQ · Regression", question: "Predicting next month's medicine demand is an example of:", questionAr: "توقع طلب الدوا الشهر الجاي مثال على إيه؟", options: [{"k": "A", "en": "Classification", "ar": "تصنيف"}, {"k": "B", "en": "Regression", "ar": "انحدار"}, {"k": "C", "en": "Clustering", "ar": "تجميع"}, {"k": "D", "en": "Dimensionality reduction", "ar": "تقليل الأبعاد"}], answer: 1, explanation: "الناتج رقم (كام؟ / قد إيه؟) → regression. لو السؤال «أنهي فئة؟» → classification. والـ regression بيتقاس بـ MAE أو RMSE، وكل ما الرقم أقل الغلط أقل." },
+    { id: 14, type: "mcq", section: "MCQ · unsupervised learning", question: "Which of the following is NOT a supervised learning task?", questionAr: "أنهي واحدة مش مهمة تعلّم موجّه؟ (خد بالك من NOT)", options: [{"k": "A", "en": "Spam detection", "ar": "كشف السبام"}, {"k": "B", "en": "House price prediction", "ar": "توقع سعر البيت"}, {"k": "C", "en": "Customer clustering", "ar": "تجميع العملاء"}, {"k": "D", "en": "Disease classification", "ar": "تصنيف الأمراض"}], answer: 2, explanation: "الـ clustering غير موجّه: بيانات من غير labels. الباقي كله عنده إجابة صح (y). والسؤال فيه NOT، فالمطلوب اللي مش موجّه." },
+    { id: 15, type: "mcq", section: "MCQ · dimensionality reduction", question: "Compressing 40 network-traffic features into two dimensions is an example of:", questionAr: "ضغط ٤٠ فيتشر من ترافيك الشبكة في بعدين مثال على إيه؟", options: [{"k": "A", "en": "Clustering", "ar": "تجميع"}, {"k": "B", "en": "Anomaly detection", "ar": "كشف الشواذ"}, {"k": "C", "en": "Dimensionality reduction", "ar": "تقليل الأبعاد"}, {"k": "D", "en": "Classification", "ar": "تصنيف"}], answer: 2, explanation: "ده بالظبط الـ PCA: بيضغط متغيرات كتير في أبعاد أقل مع الحفاظ على المعلومة. clustering بيجمّع المتشابهين، و anomaly detection بيلاقي الحالة الشاذة." },
+    { id: 16, type: "mcq", section: "MCQ · requires_grad=True", question: "In PyTorch, what does requires_grad=True mean for a tensor?", questionAr: "في PyTorch، معنى requires_grad=True إيه؟", options: [{"k": "A", "en": "The tensor is stored on the GPU", "ar": "التنسور متخزن على الكارت"}, {"k": "B", "en": "PyTorch tracks operations on the tensor so it can compute its gradient", "ar": "اتبع العمليات على التنسور علشان نحسب المشتقة"}, {"k": "C", "en": "The tensor's values are frozen and cannot change", "ar": "قيم التنسور متجمدة"}, {"k": "D", "en": "The tensor is converted to NumPy", "ar": "التنسور بيتحول لـ NumPy"}], answer: 1, explanation: "requires_grad=True معناها «اتبع العمليات على التنسور ده» علشان يحسب المشتقة. من غيرها مفيش تتبع ومفيش gradient." },
+    { id: 17, type: "mcq", section: "MCQ · dot product (@)", question: "Given a = torch.tensor([1., 2., 3.]) and b = torch.tensor([10., 20., 30.]), what is the output of print(a @ b)?", questionAr: "بمعلومية الكود ده، إيه ناتج a @ b؟", options: [{"k": "A", "en": "tensor([11., 22., 33.])", "ar": "جمع عنصر بعنصر"}, {"k": "B", "en": "tensor(140.)", "ar": "الضرب النقطي"}, {"k": "C", "en": "tensor([10., 40., 90.])", "ar": "ضرب عنصر بعنصر"}, {"k": "D", "en": "tensor(6.)", "ar": "المجموع"}], answer: 1, explanation: "الـ @ هو الضرب النقطي: (1×10) + (2×20) + (3×30) = 10 + 40 + 90 = 140. الجمع a + b بيدي [11., 22., 33.]، والضرب العنصري a * b بيدي [10., 40., 90.]، والـ a.sum() بيدي 6." },
+    { id: 18, type: "mcq", section: "MCQ · shape", question: "Given x = torch.arange(12).reshape(3, 4), what is x.shape?", questionAr: "بمعلومية الكود ده، شكل x إيه؟", options: [{"k": "A", "en": "torch.Size([4, 3])", "ar": "٤ صفوف × ٣ أعمدة"}, {"k": "B", "en": "torch.Size([3, 4])", "ar": "٣ صفوف × ٤ أعمدة"}, {"k": "C", "en": "torch.Size([12])", "ar": "بعد واحد"}, {"k": "D", "en": "torch.Size([3])", "ar": "٣ عناصر"}], answer: 1, explanation: "١٢ عنصر اتوزعوا على 3 صفوف × 4 أعمدة، فالـ shape = [3, 4]. الـ reshape بيغيّر الشكل من غير ما يغيّر عدد العناصر." },
+    { id: 19, type: "mcq", section: "MCQ · slicing x[:, 0]", question: "For the same tensor x = torch.arange(12).reshape(3, 4), what does x[:, 0] return?", questionAr: "لنفس التنسور، الـ x[:, 0] بيرجع إيه؟", options: [{"k": "A", "en": "The first row", "ar": "الصف الأول"}, {"k": "B", "en": "The whole first column, tensor([0, 4, 8])", "ar": "العمود الأول كله"}, {"k": "C", "en": "A single value, 0", "ar": "قيمة واحدة"}, {"k": "D", "en": "The last column", "ar": "العمود الأخير"}], answer: 1, explanation: "الـ x[:, 0] معناها كل الصفوف، و 0 معناها العمود الأول. فبيرجع العمود الأول كله: tensor([0, 4, 8])، العنصر الأول من كل صف." },
+    { id: 20, type: "mcq", section: "MCQ · training step order", question: "Which sequence represents a correct training step?", questionAr: "أنهي ترتيب صح لخطوة تدريب؟", options: [{"k": "A", "en": "backward → zero_grad → step", "ar": "احسب → صفّر → عدّل"}, {"k": "B", "en": "zero_grad → backward → step", "ar": "صفّر → احسب → عدّل"}, {"k": "C", "en": "step → backward → zero_grad", "ar": "عدّل → احسب → صفّر"}, {"k": "D", "en": "backward → step → zero_grad", "ar": "احسب → عدّل → صفّر"}], answer: 1, explanation: "الترتيب الكامل: forward → loss → zero_grad (صفّر القديم) → backward (احسب الجديد) → step (عدّل الباراميترز). الـ gradients بتتراكم افتراضيًا، فلو مصفّرتهاش قبل الخطوة هتتجمع غلط." },
+    { id: 21, type: "tf", section: "True/False · Narrow AI", question: "True or False: Every AI system in use today, including large language models, is Narrow AI.", questionAr: "صح أم خطأ: كل أنظمة الـ AI المستخدمة النهاردة، ومنها الـ LLMs، هي ذكاء ضيّق.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "مفيش AGI شغال دلوقتي. الـ LLMs نفسها narrow: متعملة لمهام محددة، مفيش وعي ولا فهم عام. الـ AGI لسه هدف بحثي." },
+    { id: 22, type: "tf", section: "True/False · AGI", question: "True or False: General AI (AGI) is already available in systems like LLMs.", questionAr: "صح أم خطأ: الذكاء العام متاح بالفعل في أنظمة زي الـ LLMs.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "المحاضرة بتقول صريح: الـ AGI لسه هدف بحثي، مش قدرة موجودة في أنظمة النهاردة. اللي موجود على نطاق واسع هو Narrow AI." },
+    { id: 23, type: "tf", section: "True/False · general intelligence", question: "True or False: A program that plays chess better than humans therefore possesses general intelligence.", questionAr: "صح أم خطأ: برنامج شطرنج بيغلب البشر يبقى عنده ذكاء عام.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "شطارة في مهمة واحدة ≠ ذكاء عام. ممكن يغلب بطل العالم ومش قادر يشخّص مرض أو يعلّم لغة." },
+    { id: 24, type: "tf", section: "True/False · reactive system", question: "True or False: A firewall that allows or blocks traffic according to fixed rules is an example of a reactive system.", questionAr: "صح أم خطأ: فايروول بيسمح أو يمنع حسب قواعد ثابتة، ده مثال على نظام تفاعلي.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "الـ reactive بيرد على المدخل الحالي بقواعد جاهزة أو آلية قرار ثابتة، ومش محتاج يتعلم من اللي حصل قبل كده علشان يرد." },
+    { id: 25, type: "tf", section: "True/False · learning system", question: "True or False: A learning system updates itself every moment.", questionAr: "صح أم خطأ: النظام المتعلّم بيحدّث نفسه كل لحظة.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "مش كل learning بيحدّث نفسه كل لحظة. ممكن يتدرّب الأول وبعدين يشتغل من غير ما موديله يتغيّر. الجملة دي بتتسأل كتير." },
+    { id: 26, type: "tf", section: "True/False · sensor vs actuator", question: "True or False: Sensors are the agent's entrance door and actuators are its exit door.", questionAr: "صح أم خطأ: الحساسات باب الدخول للوكيل والمحركات باب الخروج.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "Sensor = بيئة → وكيل (مدخل)، Actuator = وكيل → بيئة (مخرج). والـ percept هو الرسالة الداخلة من الباب، والـ agent program هو اللي بيقراها ويقرر." },
+    { id: 27, type: "tf", section: "True/False · PEAS", question: "True or False: PEAS stands for Performance measure, Environment, Actuators, Sensors.", questionAr: "صح أم خطأ: PEAS اختصار لـ performance و environment و actuators و sensors.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "الأربع حروف بالترتيب: إزاي بنقيس النجاح، الوكيل بيشتغل فين، إزاي بيتصرف، وإزاي بياخد معلومة. وترتيب الحروف نفسه بيتسأل." },
+    { id: 28, type: "tf", section: "True/False · feedback", question: "True or False: Collecting more information always guarantees that the agent's performance improves.", questionAr: "صح أم خطأ: جمع معلومة أكتر دايمًا يضمن تحسّن أداء الوكيل.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "جمع المعلومة لوحده مش ضمان، لازم بيانات أو فيدباك مناسب، وتقييم بعده. وكلمة always في السؤال إشارة إن الإجابة غالبًا False." },
+    { id: 29, type: "tf", section: "True/False · evidence vs proof", question: "True or False: A single log line containing \"Failed login\" is enough proof that an attack occurred.", questionAr: "صح أم خطأ: سطر لوج فيه Failed login كفاية كدليل على هجوم.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "ممكن تكون محاولة اختراق، أو غلطة كتابة، أو اختبار، أو نص مقتبس. الـ parsing بيطلع دليل مرشّح، والاستنتاج هو اللي بيقيّمه، والدليل بيدعم القرار، مش بيثبت الحقيقة." },
+    { id: 30, type: "tf", section: "True/False · STRIPS precondition", question: "True or False: In STRIPS, an action's preconditions must be part of the current state for the action to apply.", questionAr: "صح أم خطأ: في STRIPS، شروط الفعل لازم تكون جزء من الحالة الحالية علشان الفعل يتطبق.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "s′ = (s − Del) ∪ Add بشرط Pre ⊆ s. علشان كده مش ينفع تصعّد تنبيه قبل ما تتحقق منه، الترتيب جزء من الخطة." },
+    { id: 31, type: "tf", section: "True/False · backward chaining", question: "True or False: Backward chaining starts from the facts and matches rules forward.", questionAr: "صح أم خطأ: الاستنتاج العكسي بيبدأ من الوقائع ويطابق القواعد للأمام.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "العكسي بيبدأ من الهدف (goal-driven) ويرجع يتأكد إن كل شروط القاعدة مدعومة. اللي بيبدأ من الوقائع هو forward chaining." },
+    { id: 32, type: "tf", section: "True/False · Bayes' theorem", question: "True or False: Bayes' theorem updates the initial probability using new evidence.", questionAr: "صح أم خطأ: نظرية بايز بتحدّث الاحتمال المبدئي باستخدام دليل جديد.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "P(A|B) = [P(B|A) × P(A)] ÷ P(B): بيبدأ من الـ prior ويحدّثه بالدليل علشان يطلع الـ posterior." },
+    { id: 33, type: "tf", section: "True/False · posterior vs prior", question: "True or False: The posterior probability is the probability before seeing the evidence.", questionAr: "صح أم خطأ: الاحتمال البعدي هو الاحتمال قبل رؤية الدليل.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "اللي قبل الدليل اسمه prior. الـ posterior هو الاحتمال المحدّث بعد الدليل." },
+    { id: 34, type: "tf", section: "True/False · unsupervised learning", question: "True or False: In unsupervised learning, the training data contains labels.", questionAr: "صح أم خطأ: في التعلم غير الموجّه، بيانات التدريب فيها إجابات.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "غير الموجّه فيه X بس من غير y. اللي فيه إجابات صح هو supervised learning." },
+    { id: 35, type: "tf", section: "True/False · accuracy", question: "True or False: Accuracy alone can be misleading when the classes are imbalanced.", questionAr: "صح أم خطأ: الدقة لوحدها ممكن تضلّل لو الفئات غير متوازنة.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "لو الفئات غير متوازنة أو تكلفة الغلط مختلفة، نسبة دقة عالية ممكن تكون جاية من فئة واحدة بس، زي التحليل اللي بيطلع إيجابي لناس كتير سليمة." },
+    { id: 36, type: "tf", section: "True/False · correlation is not causation", question: "True or False: Correlation means causation.", questionAr: "صح أم خطأ: الارتباط معناه سببية.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "وجود نمط مش دليل إن حاجة سبب التانية. من حدود الـ ML: correlation is not causation." },
+    { id: 37, type: "tf", section: "True/False · tensor", question: "True or False: The word \"tensor\" automatically means an AI model.", questionAr: "صح أم خطأ: كلمة تنسور معناها أوتوماتيك موديل ذكاء اصطناعي.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 1, explanation: "التنسور وعاء أرقام متعدد الأبعاد، بيوصف شكل البيانات وأبعادها بس، مش موديل AI." },
+    { id: 38, type: "tf", section: "True/False · gradient accumulation", question: "True or False: Gradients accumulate by default, so they must be cleared before the next training step.", questionAr: "صح أم خطأ: المشتقات بتتراكم افتراضيًا، فلازم تتصفّر قبل الخطوة اللي بعدها.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "علشان كده بنكتب optimizer.zero_grad() قبل backward في كل خطوة تدريب." },
+    { id: 39, type: "tf", section: "True/False · custom Dataset", question: "True or False: A custom Dataset class must implement two methods: __len__ and __getitem__.", questionAr: "صح أم خطأ: كلاس الداتاسيت المخصص لازم يعمل دالتين: len و getitem.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "__len__ بترجع العدد الكلي للأمثلة، و __getitem__(index) بترجع مثال واحد (features و label)." },
+    { id: 40, type: "tf", section: "True/False · DataLoader", question: "True or False: The main purpose of DataLoader is to deliver examples in batches, with optional shuffling.", questionAr: "صح أم خطأ: الوظيفة الأساسية للداتا لودر إنه يوصل الأمثلة في باتشات، مع إمكانية الخلط.", options: [{"k": "T", "en": "True", "ar": "صح"}, {"k": "F", "en": "False", "ar": "خطأ"}], answer: 0, explanation: "DataLoader بيوصّل الأمثلة في باتشات ويخلط الترتيب كل epoch، كود أنضف، وتكرار نفس النتيجة أسهل، وتوسّع أسهل." },
+    { id: 41, type: "sa", section: "Essay · intelligent agent", question: "Define an intelligent agent and list its main components.", questionAr: "عرّف الوكيل الذكي واذكر مكوناته الأساسية.", answer: null, model: "An intelligent agent is a system that perceives its environment through sensors and acts on it through actuators in order to reach a goal. It can be software, a robot, or any system that takes information and produces an action.\n\nMain components: Sensors, Percepts, Agent program, Actuators, Environment.", explanation: "خد بالك من الخمسة بالترتيب: sensors (الحساسات) ← percepts (المدركات) ← agent program (برنامج الوكيل) ← actuators (المشغّلات) ← environment (البيئة). ولو عايز جملة واحدة تفتح بيها: بيحس بالبيئة بالحساسات وبيتصرف فيها بالمحركات علشان يوصل لهدف." },
+    { id: 42, type: "sa", section: "Essay · supervised vs unsupervised", question: "Explain the difference between supervised and unsupervised learning, with an example.", questionAr: "اشرح الفرق بين التعلم الموجّه وغير الموجّه، مع مثال.", answer: null, model: "Supervised learning: the training data contains both the inputs and the correct answers (X and y), and the model learns the mapping between them. Example: spam classification (spam / not spam).\n\nUnsupervised learning: the data has inputs only (X, no y), and the algorithm looks for structure or patterns inside it. Example: grouping users into clusters by browsing behavior.", explanation: "الفرق كله في سؤال واحد: عندك labels؟ أيوه → supervised. لا → unsupervised. والمثال من المحاضرة: تصنيف السبام موجّه (فيه إجابة صح)، وتجميع المستخدمين في جروبات غير موجّه." },
+    { id: 43, type: "sa", section: "Essay · STRIPS", question: "What is STRIPS? Write the state update equation.", questionAr: "إيه هو STRIPS؟ واكتب معادلة تحديث الحالة.", answer: null, model: "STRIPS is a representation for planning actions. Every action is defined by three sets: Pre (preconditions that must be true before the action), Add (facts that become true after it), and Del (facts that become false after it).\n\nState update: s′ = (s − Del(a)) ∪ Add(a), provided Pre(a) ⊆ s.", explanation: "احفظ الرسمة: الحالة الجديدة = القديمة ناقص المحذوف، اتحاد المضاف، بشرط إن الشروط جزء من الحالة. و«Pre = مفتاح العربية، Add = العربية بقت مفتوحة، Del = بقت مقفولة تاني»." },
+    { id: 44, type: "sa", section: "Essay · posterior probability", question: "Why does a positive test result not mean the probability of having the disease is 90%?", questionAr: "ليه نتيجة تحليل إيجابية مش معناها إن احتمال المرض ٩٠٪؟", answer: null, model: "Because the disease is rare (1% prevalence), the false positives coming from the large number of healthy people outweigh the true positive cases. Using Bayes' theorem:\n\nP(B) = (0.90 × 0.01) + (0.05 × 0.99) = 0.009 + 0.0495 = 0.0585\nP(A|B) = 0.009 ÷ 0.0585 ≈ 0.154\n\nSo the probability after a positive result is about 15%, not 90%.", explanation: "الدرس كله: الدليل بيغيّر الاحتمال، مش بيحوّله ليقين. المرض نادر (١٪)، فالإيجابيات الكاذبة من الأصحاء أكتر من الحالات الحقيقية، عشان كده النتيجة الإيجابية لوحدها مش كفاية." }
   ];
+
+  const SCORED_TOTAL = questions.filter((q) => q.type !== "sa").length;
 
   let currentQuestion = 0;
   let score = 0;
@@ -469,6 +633,12 @@
   const liveScore = document.getElementById("live-score");
   const timerBadge = document.getElementById("timer-badge");
   const timeDisplay = document.getElementById("time-display");
+  const explanationHead = document.getElementById("feedback-head");
+  const totalQNum = document.getElementById("total-q-num");
+  const totalMarksEl = document.getElementById("total-marks");
+
+  totalQNum.textContent = questions.length;
+  totalMarksEl.textContent = SCORED_TOTAL;
 
   loginBtn.addEventListener("click", handleLogin);
   [nameInput, sectionInput].forEach((inp) =>
@@ -598,7 +768,7 @@
     retryBtn.classList.add("hidden");
     setMsg(saveStatus, "⏳ جاري تحديث نتيجتك في الشيت... متقفلش الصفحة", "info");
 
-    const answers = userAnswers.map((a) => (a === null ? -1 : a));
+    const answers = userAnswers.map((a, i) => (a === null || questions[i].type === "sa" ? -1 : a));
     let res = null;
     for (let i = 0; i < 3 && !res; i++) {
       try {
@@ -647,23 +817,56 @@
   }
 
   function computeScore() {
-    return userAnswers.reduce((sum, a, i) => sum + (a === questions[i].answer ? 1 : 0), 0);
+    return userAnswers.reduce((sum, a, i) => sum + (questions[i].type === "sa" ? 0 : a === questions[i].answer ? 1 : 0), 0);
+  }
+
+  function answerText(q, index) {
+    if (index === null || index === undefined) return "ما جاوبتش";
+    const opt = q.options && q.options[index];
+    if (!opt) return "ما جاوبتش";
+    return opt.k + ") " + opt.en + (opt.ar ? " (" + opt.ar + ")" : "");
   }
 
   function loadQuestion() {
     const q = questions[currentQuestion];
     sectionTitle.textContent = q.section;
     currentQNum.textContent = currentQuestion + 1;
-    questionText.textContent = q.question;
     liveScore.textContent = score;
+
+    questionText.textContent = "";
+    questionText.appendChild(el("span", "q-en", q.question));
+    if (q.questionAr) questionText.appendChild(el("span", "q-ar", q.questionAr));
 
     optionsContainer.textContent = "";
     explanationBox.classList.add("hidden");
+    explanationHead.textContent = "";
+    explanationText.textContent = "";
     nextBtn.classList.add("hidden");
 
+    if (q.type === "sa") {
+      const ta = el("textarea", "sa-input");
+      ta.id = "sa-input";
+      ta.maxLength = 1200;
+      ta.dir = "auto";
+      ta.placeholder = "اكتب إجابتك هنا (عربي أو إنجليزي)";
+      if (userAnswers[currentQuestion] !== null) {
+        ta.value = userAnswers[currentQuestion];
+        ta.disabled = true;
+      }
+      optionsContainer.appendChild(ta);
+
+      const revealBtn = el("button", "w-full mt-3 px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-lg transition-all cursor-pointer");
+      revealBtn.textContent = userAnswers[currentQuestion] === null ? "شوف الإجابة النموذجية 👀" : "الإجابة النموذجية ظاهرة";
+      revealBtn.disabled = userAnswers[currentQuestion] !== null;
+      revealBtn.onclick = () => revealModel(ta);
+      optionsContainer.appendChild(revealBtn);
+      return;
+    }
+
     q.options.forEach((option, index) => {
-      const btn = el("button", "w-full text-right p-4 rounded-xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/50 text-slate-200 font-semibold transition-all duration-200 cursor-pointer flex items-center justify-between");
-      btn.appendChild(el("span", "", option));
+      const btn = el("button", "w-full text-right p-4 rounded-xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/50 text-slate-200 font-semibold transition-all duration-200 cursor-pointer");
+      btn.appendChild(el("span", "opt-en", option.k + ") " + option.en));
+      if (option.ar) btn.appendChild(el("span", "opt-ar", option.ar));
       btn.onclick = () => selectOption(index);
       optionsContainer.appendChild(btn);
     });
@@ -687,21 +890,64 @@
       }
     }
 
-        score = computeScore();
-        liveScore.textContent = score;
-        explanationText.textContent = q.explanation;
-        explanationBox.classList.remove("hidden");
-        
-        if (selectedIndex === q.answer) {
-          explanationBox.className = "mb-6 p-4 rounded-xl border border-emerald-500/50 bg-emerald-950/50 text-emerald-300 text-sm md:text-base backdrop-blur-md";
-        } else {
-          explanationBox.className = "mb-6 p-4 rounded-xl border border-rose-500/50 bg-rose-950/50 text-rose-300 text-sm md:text-base backdrop-blur-md";
-        }
+    score = computeScore();
+    liveScore.textContent = score;
+    showFeedback(q, selectedIndex === q.answer, q.answer, "");
+    nextBtn.classList.remove("hidden");
+  }
 
-        nextBtn.classList.remove("hidden");
-      }
+  function revealModel(ta) {
+    if (finished || userAnswers[currentQuestion] !== null) return;
+    const q = questions[currentQuestion];
+    userAnswers[currentQuestion] = (ta.value || "").trim();
+    ta.disabled = true;
+    const revealBtn = ta.nextElementSibling;
+    if (revealBtn) {
+      revealBtn.disabled = true;
+      revealBtn.textContent = "الإجابة النموذجية ظاهرة";
+    }
+    showFeedback(q, null, null, q.model || "");
+    nextBtn.classList.remove("hidden");
+  }
 
-      function handleNextQuestion() {
+  function showFeedback(q, isCorrect, correctIndex, modelLine) {
+    explanationHead.textContent = "";
+    if (isCorrect === true) {
+      explanationHead.className = "fb-head text-emerald-300";
+      explanationHead.textContent = "✅ إجابة صحيحة";
+    } else if (isCorrect === false) {
+      explanationHead.className = "fb-head text-rose-300";
+      explanationHead.textContent = "❌ إجابة غلط";
+    } else {
+      explanationHead.className = "fb-head text-cyan-300";
+      explanationHead.textContent = "📝 الإجابة النموذجية";
+    }
+
+    if (isCorrect === false) {
+      explanationBox.className = "mb-6 p-4 rounded-xl border border-rose-500/50 bg-rose-950/50 text-rose-200 text-sm md:text-base backdrop-blur-md";
+    } else if (isCorrect === true) {
+      explanationBox.className = "mb-6 p-4 rounded-xl border border-emerald-500/50 bg-emerald-950/50 text-emerald-200 text-sm md:text-base backdrop-blur-md";
+    } else {
+      explanationBox.className = "mb-6 p-4 rounded-xl border border-cyan-500/50 bg-cyan-950/40 text-cyan-100 text-sm md:text-base backdrop-blur-md";
+    }
+
+    explanationText.textContent = "";
+    if (correctIndex !== null && correctIndex !== undefined) {
+      const opt = q.options[correctIndex];
+      explanationText.appendChild(el("p", "fb-ans", "الإجابة الصح:"));
+      explanationText.appendChild(el("p", "fb-ans-en", opt.k + ") " + opt.en));
+      if (opt.ar) explanationText.appendChild(el("p", "fb-ans-ar", opt.ar));
+    }
+    if (modelLine) {
+      const m = el("p", "fb-model", modelLine);
+      m.dir = "ltr";
+      explanationText.appendChild(m);
+    }
+    explanationText.appendChild(el("p", "fb-explain", q.explanation || ""));
+    explanationBox.classList.remove("hidden");
+  }
+
+            function handleNextQuestion() {
         if (userAnswers[currentQuestion] === null) return;
         currentQuestion++;
         if (currentQuestion < questions.length) {
@@ -721,7 +967,7 @@
         resultScreen.classList.remove("hidden");
 
         document.getElementById("final-score").textContent = score;
-        const percentage = (score / questions.length) * 100;
+        const percentage = (score / SCORED_TOTAL) * 100;
 
         const resultEmoji = document.getElementById("result-emoji");
         const resultMessage = document.getElementById("result-message");
@@ -729,8 +975,8 @@
 
         if (percentage >= 90) {
           resultEmoji.textContent = "🏆";
-          resultMessage.textContent = "أسطورة بايثون! قفلت المراجعة يا وحش!";
-          performanceComment.textContent = "مستوى ممتاز جداً، إنت جاهز للامتحان العملي بجدارة!";
+          resultMessage.textContent = "أسطورة AI! قفلت المراجعة يا وحش!";
+          performanceComment.textContent = "مستوى ممتاز جداً، إنت جاهز للفاينل بجدارة!";
         } else if (percentage >= 75) {
           resultEmoji.textContent = "🔥";
           resultMessage.textContent = "شغل عالي يا هندسة، جابت نتيجة تعبك!";
@@ -738,7 +984,7 @@
         } else {
           resultEmoji.textContent = "💡";
           resultMessage.textContent = "متزعلش، المراجعة دي عشان تتعلم! حاول تاني.";
-          performanceComment.textContent = "راجع الأسئلة اللي غلطت فيها (خصوصاً الـ Functions) وجرب تاني.";
+          performanceComment.textContent = "راجع الأسئلة اللي غلطت فيها (خصوصاً أسئلة الكود والحساب) وجرب تاني.";
         }
         submitResult();
       }
@@ -768,20 +1014,39 @@
 
         questions.forEach((q, index) => {
           const userAns = userAnswers[index];
-          const isCorrect = userAns === q.answer;
-          const div = el("div", `p-4 rounded-xl border ${isCorrect ? "border-emerald-500/40 bg-emerald-950/30" : "border-rose-500/40 bg-rose-950/30"} text-sm`);
+          const isCorrect = q.type === "sa" ? null : userAns === q.answer;
+          const tone = isCorrect === false ? "border-rose-500/40 bg-rose-950/30" : isCorrect === true ? "border-emerald-500/40 bg-emerald-950/30" : "border-cyan-500/40 bg-cyan-950/30";
+          const div = el("div", `p-4 rounded-xl border ${tone} text-sm`);
 
-          div.appendChild(el("p", "font-bold text-white mb-2", `س${index + 1}: ${q.question}`));
+          div.appendChild(el("p", "rv-num", `س${index + 1}`));
+          div.appendChild(el("p", "rv-q-en", q.question));
+          if (q.questionAr) div.appendChild(el("p", "rv-q-ar", q.questionAr));
 
-          const ansLine = el("p", "text-slate-300 mb-1", "إجابتك: ");
-          ansLine.appendChild(el("span", isCorrect ? "text-emerald-400 font-bold" : "text-rose-400 font-bold", userAns !== null ? q.options[userAns] : "ما جاوبتش"));
-          div.appendChild(ansLine);
-
-          if (!isCorrect) {
-            div.appendChild(el("p", "text-emerald-400 mb-1", `الإجابة الصح: ${q.options[q.answer]}`));
+          if (q.type === "sa") {
+            div.appendChild(el("p", "rv-label", "إجابتك:"));
+            div.appendChild(el("p", "rv-mine", userAns && userAns.length ? userAns : "ما جاوبتش"));
+            if (q.model) {
+              div.appendChild(el("p", "rv-label", "الإجابة النموذجية:"));
+              div.appendChild(el("p", "rv-model", q.model));
+            }
+          } else {
+            const chosen = q.options[userAns];
+            div.appendChild(el("p", "rv-label", isCorrect ? "إجابتك (صح):" : "إجابتك (غلط):"));
+            if (chosen) {
+              div.appendChild(el("p", "rv-ans-en", chosen.k + ") " + chosen.en));
+              if (chosen.ar) div.appendChild(el("p", "rv-ans-ar", chosen.ar));
+            } else {
+              div.appendChild(el("p", "rv-ans-en", "ما جاوبتش"));
+            }
+            if (!isCorrect) {
+              const right = q.options[q.answer];
+              div.appendChild(el("p", "rv-label", "الإجابة الصح:"));
+              div.appendChild(el("p", "rv-ans-en ok", right.k + ") " + right.en));
+              if (right.ar) div.appendChild(el("p", "rv-ans-ar", right.ar));
+            }
           }
 
-          div.appendChild(el("p", "text-cyan-300 mt-2 text-xs bg-slate-900/70 p-2 rounded", q.explanation));
+          div.appendChild(el("p", "rv-explain", q.explanation));
           reviewList.appendChild(div);
         });
       }
