@@ -296,7 +296,7 @@
             id="timer-badge"
             class="hidden bg-rose-500/20 border border-rose-500/50 text-rose-300 text-xs md:text-sm font-bold px-3 py-1.5 rounded-full animate-pulse flex items-center gap-1.5"
           >
-            ⏳ <span id="time-display">45:00</span>
+            ⏳ <span id="time-display">60:00</span>
           </div>
           <div
             id="progress-badge"
@@ -584,7 +584,7 @@
   let score = 0;
   let userAnswers = new Array(questions.length).fill(null);
   let timer;
-  const TOTAL_SECONDS = 45 * 60; // 45 minutes
+  const TOTAL_SECONDS = 60 * 60;
   let endTime = 0;
   let finished = false;
   const student = { name: "", firstName: "", section: 0 };
